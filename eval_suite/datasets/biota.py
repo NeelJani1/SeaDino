@@ -79,6 +79,9 @@ def prepare_biota_data(csv_path: str, image_root: str):
 
         out = []
         for d, s, im, raw_lbls in zip(datasets, sites, images, biota_raw):
+            # Exclude known missing/unreadable image from audited benchmark protocol (import_bulk.py:136)
+            if (d, s, im) == ("pangaea-892608", "Gilbey_Reef", "20170123_CtoC_Gilb_S_C9_013"):
+                continue
             parsed = [mapping[x] for x in raw_lbls if x in mapping]
             if parsed:
                 out.append((f"{image_root}/{d}/{s}/{im}.jpg", parsed))
